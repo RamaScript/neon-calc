@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="mint" data-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free SIP &amp; Compound Interest Calculator Online — Neon Calc</title>
+  <meta name="description" content="Calculate monthly SIP mutual fund returns and lump sum compound interest growth online. Instant wealth projection chart with zero ads." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0C100E" />
+  <link rel="canonical" href="https://ramascript.github.io/neon-calc/sip-calculator.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta property="og:title" content="Free SIP &amp; Compound Growth Calculator — Neon Calc" />
+  <meta property="og:description" content="Project mutual fund SIP and lump sum compounding returns in seconds." />
+  <meta property="og:url" content="https://ramascript.github.io/neon-calc/sip-calculator.html" />
+  <meta property="og:image" content="https://ramascript.github.io/neon-calc/assets/og-image.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./"><img src="assets/icon-192.png" alt="Neon Calc Logo" width="32" height="32" /><span>Neon Calc</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="./">Calc</a>
+        <a href="gst-calculator.html">GST</a>
+        <a href="emi-calculator.html">EMI</a>
+        <a href="sip-calculator.html" aria-current="page">SIP</a>
+        <a href="unit-converter.html">Units</a>
+        <a href="currency-converter.html">FX</a>
+        <a href="discount-tip-calculator.html">Discount</a>
+        <a href="age-bmi-calculator.html">Age &amp; BMI</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="modeToggle" type="button" aria-label="Toggle light or dark mode">☀️</button>
+        <a class="btn btn-primary btn-sm hide-mobile" href="https://play.google.com/store/apps/details?id=com.ramascript.neoncalc" target="_blank" rel="noopener">Get App</a>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div class="breadcrumb"><a href="./">Home</a> › <span>SIP Calculator</span></div>
+      <h1>SIP &amp; Compound <span class="accent-text">Growth</span></h1>
+      <p style="color:var(--text-muted);max-width:640px">Estimate future wealth for Monthly SIPs or one-time Lump Sum investments with expected annual returns.</p>
+    </section>
+
+    <section class="tool-layout">
+      <div class="card">
+        <div class="seg-toggle">
+          <button type="button" class="active" id="modeSip">Monthly SIP</button>
+          <button type="button" id="modeLump">Lump Sum</button>
+        </div>
+        <div class="field">
+          <label for="sipAmt"><span id="sipAmtLbl">Monthly Investment</span></label>
+          <input class="input" id="sipAmt" type="number" value="5000" min="0" step="500" />
+        </div>
+        <div class="field">
+          <label for="sipRate"><span>Expected Annual Return</span><strong id="sipRateLbl">12%</strong></label>
+          <input type="range" id="sipRate" min="1" max="30" step="0.5" value="12" />
+        </div>
+        <div class="field">
+          <label for="sipYears"><span>Time Period</span><strong id="sipYearsLbl">10 years</strong></label>
+          <input type="range" id="sipYears" min="1" max="40" step="1" value="10" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="result-hero">
+          <div class="kicker">Projected Future Value</div>
+          <div class="value" id="sipTotal">11,61,695</div>
+        </div>
+        <div class="donut-wrap">
+          <svg id="sipDonut" width="144" height="144" viewBox="0 0 144 144" aria-label="Invested vs Returns chart"></svg>
+          <div style="flex:1;min-width:160px">
+            <div class="stat-row"><span>Invested</span><strong id="sipInv">6,00,000</strong></div>
+            <div class="stat-row"><span>Est. Returns</span><strong id="sipRet" style="color:#a78bfa">5,61,695</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2026 RamaScript • <a href="privacy-policy.html">Privacy Policy</a> • <a href="https://github.com/ramascript/neon-calc" target="_blank" rel="noopener">GitHub</a></span>
+      <span><a href="./">← Back to Neon Calc</a></span>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      let isSip = true;
+      const amtEl = document.getElementById("sipAmt");
+      const rateEl = document.getElementById("sipRate");
+      const yrsEl = document.getElementById("sipYears");
+      const sipBtn = document.getElementById("modeSip");
+      const lumpBtn = document.getElementById("modeLump");
+
+      function update() {
+        const amt = Math.max(0, parseFloat(amtEl.value) || 0);
+        const r = parseFloat(rateEl.value);
+        const y = parseInt(yrsEl.value, 10);
+        let invested, total;
+        if (isSip) {
+          const m = y * 12, mr = r / 1200;
+          invested = amt * m;
+          total = mr === 0 ? invested : amt * ((Math.pow(1 + mr, m) - 1) / mr) * (1 + mr);
+        } else {
+          invested = amt;
+          total = amt * Math.pow(1 + r / 100, y);
+        }
+        const returns = Math.max(0, total - invested);
+        const f0 = (n) => window.NeonCalc.fmt(n, 0);
+        document.getElementById("sipRateLbl").textContent = `${r}%`;
+        document.getElementById("sipYearsLbl").textContent = `${y} years`;
+        document.getElementById("sipInv").textContent = f0(invested);
+        document.getElementById("sipRet").textContent = f0(returns);
+        document.getElementById("sipTotal").textContent = f0(total);
+        window.NeonCalc.renderDonut("sipDonut", invested, returns, "var(--accent)", "#a78bfa");
+      }
+
+      sipBtn.onclick = () => { isSip = true; amtEl.value = 5000; document.getElementById("sipAmtLbl").textContent = "Monthly Investment"; sipBtn.classList.add("active"); lumpBtn.classList.remove("active"); update(); };
+      lumpBtn.onclick = () => { isSip = false; amtEl.value = 100000; document.getElementById("sipAmtLbl").textContent = "One-Time Investment"; lumpBtn.classList.add("active"); sipBtn.classList.remove("active"); update(); };
+      amtEl.addEventListener("input", update);
+      rateEl.addEventListener("input", update);
+      yrsEl.addEventListener("input", update);
+      update();
+    });
+  </script>
+</body>
+</html>

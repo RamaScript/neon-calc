@@ -1,48 +1,76 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="mint" data-mode="dark">
 <head>
-    <meta charset="UTF-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Neon Calc – Privacy Policy</title>
-    <style>
-        body {
-            max-width: 800px;
-            margin: auto;
-            font-family: Arial, sans-serif;
-            padding: 20px;
-            line-height: 1.6;
-        }
-        h1 {
-            color: #008cff;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Neon Calc</title>
+  <meta name="description" content="Privacy Policy for Neon Calc (com.ramascript.neoncalc). Zero personal data collected, zero ads, zero tracking SDKs." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0C100E" />
+  <link rel="canonical" href="https://ramascript.github.io/neon-calc/privacy-policy.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="assets/app.js"></script>
 </head>
 <body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./"><img src="assets/icon-192.png" alt="Neon Calc Logo" width="32" height="32" /><span>Neon Calc</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="./">Calc</a>
+        <a href="gst-calculator.html">GST</a>
+        <a href="emi-calculator.html">EMI</a>
+        <a href="unit-converter.html">Units</a>
+        <a href="currency-converter.html">FX</a>
+        <a href="privacy-policy.html" aria-current="page">Privacy</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="modeToggle" type="button" aria-label="Toggle light or dark mode">☀️</button>
+        <a class="btn btn-primary btn-sm hide-mobile" href="https://play.google.com/store/apps/details?id=com.ramascript.neoncalc" target="_blank" rel="noopener">Get App</a>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
 
-<h1>Privacy Policy</h1>
-<p><strong>Last updated:</strong> January 1, 2025</p>
+  <main class="container section">
+    <article class="card prose" style="margin:0 auto">
+      <div class="breadcrumb"><a href="./">Home</a> › <span>Privacy Policy</span></div>
+      <h1 style="font-size:2rem;margin-bottom:6px">Privacy Policy</h1>
+      <p><strong>Effective / Last updated:</strong> December 23, 2026</p>
+      <p><strong>Neon Calc</strong> (Android package <code>com.ramascript.neoncalc</code>) and this open-source website are built and maintained by <strong>RamaScript</strong>. We respect your privacy and designed Neon Calc to be completely ad-free and privacy-first.</p>
 
-<p>Neon Calc ("the App") is a free calculator application developed by Ramascript. 
-This Privacy Policy explains how the App handles your personal data.</p>
+      <h2>1. Data Collection &amp; Sharing</h2>
+      <p>Neon Calc does <strong>not collect, sell, share, or transmit</strong> any personal information. There are no user accounts, no analytics SDKs, no advertising SDKs, and no behavioral tracking.</p>
 
-<h2>Data Collection</h2>
-<p>The App does <strong>not collect, store, or share</strong> any personal data.</p>
+      <h2>2. Local On-Device Storage</h2>
+      <p>Your calculation history, pinned entries, notes, memory value, theme preferences, number formatting settings, and cached currency exchange rates are stored locally on your device using Android <code>SharedPreferences</code> (or browser <code>localStorage</code> on the website). If Android device backup is enabled in your OS settings, Android may back up these non-personal app preferences to your own Google account.</p>
 
-<h2>Permissions</h2>
-<p>The App does not require any permissions from the device.</p>
+      <h2>3. Permissions &amp; Network Usage</h2>
+      <ul>
+        <li><strong>INTERNET:</strong> Used <em>solely</em> to fetch live currency exchange rates from <code>https://api.exchangerate-api.com/v4/latest/USD</code> when you open or refresh the Currency Converter. No user identifiers or calculation history are ever sent.</li>
+        <li><strong>Google Play Services (In-App Update / In-App Review):</strong> Standard Play Store APIs may be used to check for app updates and optionally present Google Play's native review dialog.</li>
+      </ul>
+      <p>All core features — basic &amp; scientific calculator, GST, EMI, SIP, discount/tip, unit converter, percentage &amp; age, BMI, and history — work 100% offline.</p>
 
-<h2>Third-Party Services</h2>
-<p>The App does not integrate with any third-party services, such as analytics, ads, or tracking SDKs.</p>
+      <h2>4. Third-Party Services</h2>
+      <p>Neon Calc does not integrate ads or analytics trackers. Only public exchange rate data is fetched from ExchangeRate-API when using the Currency Converter.</p>
 
-<h2>Children’s Privacy</h2>
-<p>The App does not collect any data from children or other users.</p>
+      <h2>5. Children's Privacy</h2>
+      <p>Neon Calc does not knowingly collect any personal information from children or any other users.</p>
 
-<h2>Changes to This Policy</h2>
-<p>This Privacy Policy may be updated if needed. 
-Continued use of the App means you accept the latest version.</p>
+      <h2>6. Changes to This Policy</h2>
+      <p>If Neon Calc's features change in the future, this page will be updated with a new effective date.</p>
 
-<h2>Contact</h2>
-<p>If you have any questions, contact at: <strong>your-email@example.com</strong></p>
+      <h2>7. Contact &amp; Transparency</h2>
+      <p>This website is public and open source at <a href="https://github.com/ramascript/neon-calc" target="_blank" rel="noopener">github.com/ramascript/neon-calc</a>. For privacy questions or support, please open an issue on <a href="https://github.com/ramascript/neon-calc/issues" target="_blank" rel="noopener">GitHub Issues</a> or reach out via the developer contact listed on our <a href="https://play.google.com/store/apps/details?id=com.ramascript.neoncalc" target="_blank" rel="noopener">Google Play Store page</a>.</p>
+    </article>
+  </main>
 
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2026 RamaScript • <a href="terms.html">Terms of Use</a></span>
+      <span><a href="./">← Back to Neon Calc</a></span>
+    </div>
+  </footer>
 </body>
 </html>

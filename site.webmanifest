@@ -1,0 +1,13 @@
+{
+  "name": "Neon Calc — Smart Calculator",
+  "short_name": "Neon Calc",
+  "description": "Free, minimal, ad-free scientific calculator with GST, EMI, SIP, unit converter & live currency converter.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0C100E",
+  "theme_color": "#34D399",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

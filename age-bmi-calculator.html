@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="mint" data-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Percentage, Age &amp; BMI Calculator Online — Neon Calc</title>
+  <meta name="description" content="Calculate percentages (X% of Y, % change), exact age in years/months/days with next birthday countdown, and Metric/Imperial BMI online — zero ads." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0C100E" />
+  <link rel="canonical" href="https://ramascript.github.io/neon-calc/age-bmi-calculator.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta property="og:title" content="Percentage, Age &amp; BMI Calculator — Neon Calc" />
+  <meta property="og:url" content="https://ramascript.github.io/neon-calc/age-bmi-calculator.html" />
+  <meta property="og:image" content="https://ramascript.github.io/neon-calc/assets/og-image.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./"><img src="assets/icon-192.png" alt="Neon Calc Logo" width="32" height="32" /><span>Neon Calc</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="./">Calc</a>
+        <a href="gst-calculator.html">GST</a>
+        <a href="emi-calculator.html">EMI</a>
+        <a href="sip-calculator.html">SIP</a>
+        <a href="unit-converter.html">Units</a>
+        <a href="currency-converter.html">FX</a>
+        <a href="discount-tip-calculator.html">Discount</a>
+        <a href="age-bmi-calculator.html" aria-current="page">Age &amp; BMI</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="modeToggle" type="button" aria-label="Toggle light or dark mode">☀️</button>
+        <a class="btn btn-primary btn-sm hide-mobile" href="https://play.google.com/store/apps/details?id=com.ramascript.neoncalc" target="_blank" rel="noopener">Get App</a>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div class="breadcrumb"><a href="./">Home</a> › <span>Percent, Age &amp; BMI</span></div>
+      <h1>Percentage, Age &amp; <span class="accent-text">BMI</span></h1>
+      <p style="color:var(--text-muted);max-width:640px">Three everyday calculators on one fast, private page.</p>
+    </section>
+
+    <section class="grid-2" style="margin-bottom:20px">
+      <div class="card">
+        <h2 style="margin-top:0;font-size:1.3rem">Percentage Calculator</h2>
+        <div class="grid-2" style="gap:10px">
+          <div class="field"><label for="pctA">Value A</label><input class="input" id="pctA" type="number" value="15" /></div>
+          <div class="field"><label for="pctB">Value B</label><input class="input" id="pctB" type="number" value="800" /></div>
+        </div>
+        <div class="stat-row"><span id="pct1L">15% of 800</span><strong id="pct1" style="color:var(--accent)">120</strong></div>
+        <div class="stat-row"><span id="pct2L">15 is what % of 800?</span><strong id="pct2">1.88%</strong></div>
+        <div class="stat-row"><span id="pct3L">Change 15 → 800</span><strong id="pct3">+5,233.33%</strong></div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0;font-size:1.3rem">Exact Age Calculator</h2>
+        <div class="field"><label for="dobInput">Date of Birth</label><input class="input" id="dobInput" type="date" value="2000-01-01" /></div>
+        <div class="result-hero" style="padding:10px 0;margin-bottom:10px">
+          <div class="value" id="ageHero" style="font-size:2rem">—</div>
+        </div>
+        <div class="stat-row"><span>Total Days Lived</span><strong id="ageDays">—</strong></div>
+        <div class="stat-row"><span>Next Birthday</span><strong id="ageNext" style="color:var(--accent)">—</strong></div>
+      </div>
+    </section>
+
+    <section class="card" style="max-width:600px">
+      <h2 style="margin-top:0;font-size:1.3rem">BMI Calculator (Metric)</h2>
+      <div class="grid-2" style="gap:10px">
+        <div class="field"><label for="bmiW">Weight (kg)</label><input class="input" id="bmiW" type="number" value="68" step="0.1" /></div>
+        <div class="field"><label for="bmiH">Height (cm)</label><input class="input" id="bmiH" type="number" value="172" step="0.1" /></div>
+      </div>
+      <div class="result-hero" style="border-bottom:none;padding-bottom:0;margin-bottom:0">
+        <div class="kicker" id="bmiCat">Normal</div>
+        <div class="value" id="bmiVal">23.0</div>
+      </div>
+      <div class="bmi-bar"><div class="bmi-marker" id="bmiMarker" style="left:39%"></div></div>
+      <div class="bmi-labels"><span>&lt;18.5</span><span>18.5 – 24.9</span><span>25 – 29.9</span><span>30+</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2026 RamaScript • <a href="privacy-policy.html">Privacy Policy</a> • <a href="https://github.com/ramascript/neon-calc" target="_blank" rel="noopener">GitHub</a></span>
+      <span><a href="./">← Back to Neon Calc</a></span>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const f = (n, d = 2) => window.NeonCalc.fmtClean(n, d);
+      function updPct() {
+        const a = parseFloat(pctA.value) || 0, b = parseFloat(pctB.value) || 0;
+        pct1L.textContent = `${a}% of ${b}`; pct1.textContent = f((a / 100) * b, 4);
+        pct2L.textContent = `${a} is what % of ${b}?`; pct2.textContent = b === 0 ? "0%" : `${f((a / b) * 100, 2)}%`;
+        const chg = a === 0 ? 0 : ((b - a) / Math.abs(a)) * 100;
+        pct3L.textContent = `Change ${a} → ${b}`; pct3.textContent = `${chg >= 0 ? "+" : ""}${f(chg, 2)}%`;
+      }
+      function updAge() {
+        if (!dobInput.value) return;
+        const [y, m, d] = dobInput.value.split("-").map(Number);
+        const start = new Date(y, m - 1, d);
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const from = start > today ? today : start;
+        const to = start > today ? start : today;
+        let yrs = to.getFullYear() - from.getFullYear();
+        let mos = to.getMonth() - from.getMonth();
+        let days = to.getDate() - from.getDate();
+        if (days < 0) { mos--; days += new Date(to.getFullYear(), to.getMonth(), 0).getDate(); }
+        if (mos < 0) { yrs--; mos += 12; }
+        const totalDays = Math.round((to - from) / 86400000);
+        let next = new Date(today.getFullYear(), start.getMonth(), start.getDate());
+        if (next <= today) next = new Date(today.getFullYear() + 1, start.getMonth(), start.getDate());
+        const daysLeft = Math.round((next - today) / 86400000);
+        ageHero.textContent = `${yrs}y ${mos}m ${days}d`;
+        ageDays.textContent = totalDays.toLocaleString("en-US");
+        ageNext.textContent = `In ${daysLeft} days`;
+      }
+      function updBmi() {
+        const w = parseFloat(bmiW.value) || 0, h = (parseFloat(bmiH.value) || 0) / 100;
+        if (w <= 0 || h <= 0) { bmiVal.textContent = "--"; bmiCat.textContent = "Enter values"; return; }
+        const bmi = w / (h * h);
+        const cat = bmi < 18.5 ? "Underweight" : bmi < 25 ? "Normal" : bmi < 30 ? "Overweight" : "Obese";
+        bmiVal.textContent = bmi.toFixed(1);
+        bmiCat.textContent = cat;
+        bmiMarker.style.left = `${Math.max(0, Math.min(100, ((bmi - 12) / 28) * 100))}%`;
+      }
+      pctA.addEventListener("input", updPct); pctB.addEventListener("input", updPct);
+      dobInput.addEventListener("input", updAge);
+      bmiW.addEventListener("input", updBmi); bmiH.addEventListener("input", updBmi);
+      updPct(); updAge(); updBmi();
+    });
+  </script>
+</body>
+</html>

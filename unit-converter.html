@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="mint" data-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Unit Converter Online (Bigha, Gaj, Acre, Sq Ft, Length, Weight) — Neon Calc</title>
+  <meta name="description" content="Convert Length, Weight, Area (incl. Bigha, Gaj, Marla, Acre, Sq Ft, Hectare), Temperature, Volume, Speed, Time, Data, Energy &amp; Pressure online — fast and ad-free." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0C100E" />
+  <link rel="canonical" href="https://ramascript.github.io/neon-calc/unit-converter.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta property="og:title" content="Free Unit Converter Online (incl. Bigha &amp; Gaj) — Neon Calc" />
+  <meta property="og:description" content="10 offline unit categories including Indian land units Bigha, Gaj, Marla &amp; Tola." />
+  <meta property="og:url" content="https://ramascript.github.io/neon-calc/unit-converter.html" />
+  <meta property="og:image" content="https://ramascript.github.io/neon-calc/assets/og-image.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./"><img src="assets/icon-192.png" alt="Neon Calc Logo" width="32" height="32" /><span>Neon Calc</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="./">Calc</a>
+        <a href="gst-calculator.html">GST</a>
+        <a href="emi-calculator.html">EMI</a>
+        <a href="sip-calculator.html">SIP</a>
+        <a href="unit-converter.html" aria-current="page">Units</a>
+        <a href="currency-converter.html">FX</a>
+        <a href="discount-tip-calculator.html">Discount</a>
+        <a href="age-bmi-calculator.html">Age &amp; BMI</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="modeToggle" type="button" aria-label="Toggle light or dark mode">☀️</button>
+        <a class="btn btn-primary btn-sm hide-mobile" href="https://play.google.com/store/apps/details?id=com.ramascript.neoncalc" target="_blank" rel="noopener">Get App</a>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div class="breadcrumb"><a href="./">Home</a> › <span>Unit Converter</span></div>
+      <h1>Unit <span class="accent-text">Converter</span></h1>
+      <p style="color:var(--text-muted);max-width:640px">Convert 10 categories instantly — including Indian land and weight units like <strong>Bigha, Gaj, Marla, Acre, Sq Ft &amp; Tola</strong>.</p>
+    </section>
+
+    <div class="chips" id="unitCats"></div>
+
+    <section class="tool-layout">
+      <div class="card">
+        <div class="field">
+          <label for="unitVal">Value</label>
+          <input class="input" id="unitVal" type="number" inputmode="decimal" value="1" step="any" />
+        </div>
+        <div class="field">
+          <label for="unitFrom">From</label>
+          <select class="select" id="unitFrom"></select>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="unitSwap" type="button">⇅ Swap Units</button>
+      </div>
+
+      <div class="card">
+        <div class="field">
+          <label for="unitTo">To</label>
+          <select class="select" id="unitTo"></select>
+        </div>
+        <div class="result-hero" style="border-bottom:none;padding-bottom:0;margin-bottom:0">
+          <div class="kicker">Converted Result</div>
+          <div class="value" id="unitOut">3.28084 ft</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card">
+        <h2 style="margin-top:0;font-size:1.25rem">Quick Comparison</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Unit</th><th>Value</th></tr></thead>
+            <tbody id="unitTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2026 RamaScript • <a href="privacy-policy.html">Privacy Policy</a> • <a href="https://github.com/ramascript/neon-calc" target="_blank" rel="noopener">GitHub</a></span>
+      <span><a href="./">← Back to Neon Calc</a></span>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const CATS = {
+        length: { label: "Length", units: [["mm","Millimeter",0.001],["cm","Centimeter",0.01],["m","Meter",1],["km","Kilometer",1000],["in","Inch",0.0254],["ft","Foot",0.3048],["yd","Yard",0.9144],["mi","Mile",1609.344]] },
+        weight: { label: "Weight", units: [["mg","Milligram",1e-6],["g","Gram",0.001],["kg","Kilogram",1],["t","Metric Ton",1000],["oz","Ounce",0.028349523125],["lb","Pound",0.45359237],["tol","Tola (IN)",0.0116638038]] },
+        area: { label: "Area", units: [["sq m","Square Meter",1],["sq km","Square Km",1e6],["sq ft","Square Foot",0.09290304],["gaj","Gaj / Sq Yard",0.83612736],["ac","Acre",4046.8564224],["ha","Hectare",10000],["bigha","Bigha (Std IN)",2529.285264],["marla","Marla",25.29285264]] },
+        temp: { label: "Temp", units: [["°C","Celsius",1],["°F","Fahrenheit",1],["K","Kelvin",1]] },
+        volume: { label: "Volume", units: [["mL","Milliliter",0.001],["L","Liter",1],["m³","Cubic Meter",1000],["cup","Cup (US)",0.2365882365],["fl oz","Fluid Ounce",0.0295735295625],["gal","Gallon (US)",3.785411784]] },
+        speed: { label: "Speed", units: [["m/s","Meter / Sec",1],["km/h","Km / Hour",0.2777777778],["mph","Miles / Hour",0.44704],["kn","Knot",0.5144444444]] },
+        time: { label: "Time", units: [["ms","Millisecond",0.001],["s","Second",1],["min","Minute",60],["hr","Hour",3600],["day","Day",86400],["wk","Week",604800],["yr","Year (365d)",31536000]] },
+        data: { label: "Data", units: [["B","Byte",1],["KB","Kilobyte",1024],["MB","Megabyte",1048576],["GB","Gigabyte",1073741824],["TB","Terabyte",1099511627776]] },
+        energy: { label: "Energy", units: [["J","Joule",1],["kJ","Kilojoule",1000],["cal","Calorie",4.184],["kcal","Kilocalorie",4184],["Wh","Watt-Hour",3600],["kWh","Kilowatt-Hour",3600000]] },
+        pressure: { label: "Pressure", units: [["Pa","Pascal",1],["kPa","Kilopascal",1000],["bar","Bar",100000],["atm","Atmosphere",101325],["psi","PSI",6894.757293168]] }
+      };
+
+      let current = "length";
+      const catsEl = document.getElementById("unitCats");
+      const valEl = document.getElementById("unitVal");
+      const fromEl = document.getElementById("unitFrom");
+      const toEl = document.getElementById("unitTo");
+
+      function convert(cat, v, f, t) {
+        if (f === t) return v;
+        if (cat === "temp") {
+          const c = f === "°F" ? (v - 32) * 5 / 9 : f === "K" ? v - 273.15 : v;
+          return t === "°F" ? c * 9 / 5 + 32 : t === "K" ? c + 273.15 : c;
+        }
+        const units = CATS[cat].units;
+        const uf = units.find((u) => u[0] === f);
+        const ut = units.find((u) => u[0] === t);
+        return (v * uf[2]) / ut[2];
+      }
+
+      function populate() {
+        const units = CATS[current].units;
+        const opts = units.map(([code, name]) => `<option value="${code}">${code} — ${name}</option>`).join("");
+        fromEl.innerHTML = opts;
+        toEl.innerHTML = opts;
+        fromEl.value = current === "length" ? "m" : units[0][0];
+        toEl.value = current === "length" ? "ft" : (units[1] ? units[1][0] : units[0][0]);
+        render();
+      }
+
+      function render() {
+        const v = parseFloat(valEl.value) || 0;
+        const res = convert(current, v, fromEl.value, toEl.value);
+        document.getElementById("unitOut").textContent = `${window.NeonCalc.fmtClean(res, 6)} ${toEl.value}`;
+        document.getElementById("unitTable").innerHTML = CATS[current].units.map(([code, name]) => {
+          const c = convert(current, v, fromEl.value, code);
+          return `<tr><td>${name}</td><td><strong>${window.NeonCalc.fmtClean(c, 5)} ${code}</strong></td></tr>`;
+        }).join("");
+      }
+
+      catsEl.innerHTML = Object.entries(CATS).map(([k, v]) => `<button type="button" class="chip${k === current ? " active" : ""}" data-cat="${k}">${v.label}</button>`).join("");
+      catsEl.querySelectorAll(".chip").forEach((b) => {
+        b.onclick = () => {
+          catsEl.querySelectorAll(".chip").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          current = b.dataset.cat;
+          populate();
+        };
+      });
+      document.getElementById("unitSwap").onclick = () => { const tmp = fromEl.value; fromEl.value = toEl.value; toEl.value = tmp; render(); };
+      valEl.addEventListener("input", render);
+      fromEl.addEventListener("change", render);
+      toEl.addEventListener("change", render);
+      populate();
+    });
+  </script>
+</body>
+</html>

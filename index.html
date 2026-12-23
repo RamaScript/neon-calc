@@ -1,11 +1,353 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="mint" data-mode="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neon Calc — Free Ad-Free Smart Calculator, GST, EMI, Unit &amp; Currency Converter</title>
+  <meta name="description" content="Neon Calc is a fast, minimal, ad-free calculator for Android and Web. Use the free online scientific calculator, GST, EMI, SIP, discount, age, BMI, unit &amp; live currency converter." />
+  <meta name="keywords" content="neon calc, smart calculator, ad-free calculator, scientific calculator online, gst calculator, emi calculator, sip calculator, unit converter bigha gaj, currency converter, ramascript" />
+  <meta name="author" content="RamaScript" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0C100E" />
+  <link rel="canonical" href="https://ramascript.github.io/neon-calc/" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <!-- OpenGraph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Neon Calc" />
+  <meta property="og:title" content="Neon Calc — Fast. Minimal. Ad-Free Calculator" />
+  <meta property="og:description" content="Smart scientific calculator, GST, EMI, SIP, unit converter (incl. Bigha &amp; Gaj) &amp; live currency converter. Free on Android &amp; Web — zero ads." />
+  <meta property="og:url" content="https://ramascript.github.io/neon-calc/" />
+  <meta property="og:image" content="https://ramascript.github.io/neon-calc/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Neon Calc — Fast. Minimal. Ad-Free Calculator" />
+  <meta name="twitter:description" content="Free scientific calculator, GST, EMI, SIP, unit &amp; currency converter on Android and Web." />
+  <meta name="twitter:image" content="https://ramascript.github.io/neon-calc/assets/og-image.png" />
+
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="assets/app.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Neon Calc: Smart Calculator",
+        "operatingSystem": "Android",
+        "applicationCategory": "UtilitiesApplication",
+        "url": "https://play.google.com/store/apps/details?id=com.ramascript.neoncalc",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.ramascript.neoncalc",
+        "image": "https://ramascript.github.io/neon-calc/assets/icon-512.png",
+        "screenshot": "https://ramascript.github.io/neon-calc/assets/og-image.png",
+        "description": "Minimal, ad-free Android calculator with Scientific mode, GST, EMI, SIP, Discount & Tip, Unit Converter (incl. Bigha & Gaj), Age, BMI & Live Currency Converter.",
+        "author": { "@type": "Organization", "name": "RamaScript", "url": "https://github.com/ramascript" },
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "featureList": [
+          "Basic and Scientific Calculator with contextual percentages",
+          "GST and Tax Calculator with CGST/SGST split",
+          "EMI and Loan Calculator with amortization chart",
+          "SIP and Compound Growth Calculator",
+          "Unit Converter with 10 categories including Bigha, Gaj, Marla, Tola",
+          "Live Currency Converter with offline fallback rates",
+          "Saved searchable history with pins and notes",
+          "100% ad-free and privacy-first"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "name": "Neon Calc",
+        "url": "https://ramascript.github.io/neon-calc/",
+        "description": "Free online calculators and official website for Neon Calc."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Neon Calc completely free and ad-free?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. Both the Neon Calc Android app and this open-source web calculator are 100% free with zero banner ads, zero popups, and zero tracking SDKs." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Neon Calc work offline?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The basic & scientific calculator, saved history, and all 7 smart tools (GST, EMI, SIP, Discount/Tip, Unit Converter, Percent & Age, BMI) work completely offline. Internet is only used to refresh live currency exchange rates." }
+          },
+          {
+            "@type": "Question",
+            "name": "How does percentage math work in Neon Calc?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Neon Calc uses smart contextual percentage math: 100 + 10% equals 110, 200 − 15% equals 170, and 200 × 10% equals 20." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is Neon Calc open source?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. This website and all interactive browser calculator tools are open source under the MIT License on GitHub at github.com/ramascript/neon-calc." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-    <a href="privacy-policy.html">see privacy policy</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./" aria-label="Neon Calc Home">
+        <img src="assets/icon-192.png" alt="Neon Calc Logo" width="32" height="32" />
+        <span>Neon Calc</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="./" aria-current="page">Calc</a>
+        <a href="gst-calculator.html">GST</a>
+        <a href="emi-calculator.html">EMI</a>
+        <a href="sip-calculator.html">SIP</a>
+        <a href="unit-converter.html">Units</a>
+        <a href="currency-converter.html">FX</a>
+        <a href="discount-tip-calculator.html">Discount</a>
+        <a href="age-bmi-calculator.html">Age &amp; BMI</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="modeToggle" type="button" aria-label="Toggle light or dark mode">☀️</button>
+        <a class="btn btn-primary btn-sm hide-mobile" href="https://play.google.com/store/apps/details?id=com.ramascript.neoncalc" target="_blank" rel="noopener">Get App</a>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">● Ad-Free • Offline Core • Open Source</span>
+          <h1>Fast, minimal math.<br /><span class="accent-text">Zero distractions.</span></h1>
+          <p class="lead">
+            The clean, iOS-inspired everyday calculator for Android &amp; Web.
+            Scientific mode, GST, EMI, SIP, unit converter (incl. Bigha &amp; Gaj),
+            live currency rates, and saved history — with zero ads and zero tracking.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.ramascript.neoncalc" target="_blank" rel="noopener">
+              ▶ Get it on Google Play
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/ramascript/neon-calc" target="_blank" rel="noopener">
+              ★ View on GitHub
+            </a>
+          </div>
+          <div class="trust-strip">
+            <span>✓ 100% Free &amp; No Ads</span>
+            <span>✓ Privacy-First</span>
+            <span>✓ Works Offline</span>
+            <span>✓ 9 Languages</span>
+          </div>
+          <div class="theme-swatches" aria-label="Accent color switcher">
+            <span class="label">Theme</span>
+            <button class="swatch" data-set-theme="mint" style="background:#34d399" aria-label="Mint theme" title="Mint"></button>
+            <button class="swatch" data-set-theme="ice" style="background:#38bdf8" aria-label="Ice theme" title="Ice"></button>
+            <button class="swatch" data-set-theme="mono" style="background:#e4e4e7" aria-label="Mono theme" title="Mono"></button>
+            <button class="swatch" data-set-theme="amber" style="background:#f59e0b" aria-label="Warm theme" title="Warm"></button>
+          </div>
+        </div>
+
+        <!-- Live Interactive Calculator -->
+        <div class="calc-shell" id="webCalc" aria-label="Interactive Online Calculator">
+          <div class="calc-topbar">
+            <button class="calc-pill" id="sciToggle" type="button">Scientific</button>
+            <button class="calc-pill active" id="degToggle" type="button">DEG</button>
+          </div>
+          <div class="calc-display" id="calcDisplay" title="Double-click to copy result">
+            <div class="calc-last" id="calcLast"></div>
+            <div class="calc-expr" id="calcExpr">0</div>
+            <div class="calc-res" id="calcRes">0</div>
+          </div>
+          <div class="sci-grid" id="sciGrid">
+            <button type="button" data-key="sin">sin</button>
+            <button type="button" data-key="cos">cos</button>
+            <button type="button" data-key="tan">tan</button>
+            <button type="button" data-key="log">log</button>
+            <button type="button" data-key="ln">ln</button>
+            <button type="button" data-key="√">√</button>
+            <button type="button" data-key="x²">x²</button>
+            <button type="button" data-key="^">xʸ</button>
+            <button type="button" data-key="(">(</button>
+            <button type="button" data-key=")">)</button>
+            <button type="button" data-key="π">π</button>
+            <button type="button" data-key="e">e</button>
+            <button type="button" data-key="!">n!</button>
+            <button type="button" data-key="00">00</button>
+            <button type="button" data-key="000">000</button>
+          </div>
+          <div class="keypad">
+            <button type="button" class="action" data-key="AC">AC</button>
+            <button type="button" class="action" data-key="%">%</button>
+            <button type="button" class="op" data-key="÷">÷</button>
+            <button type="button" class="action" data-key="BACK" aria-label="Backspace">⌫</button>
+            <button type="button" data-key="7">7</button>
+            <button type="button" data-key="8">8</button>
+            <button type="button" data-key="9">9</button>
+            <button type="button" class="op" data-key="×">×</button>
+            <button type="button" data-key="4">4</button>
+            <button type="button" data-key="5">5</button>
+            <button type="button" data-key="6">6</button>
+            <button type="button" class="op" data-key="-">−</button>
+            <button type="button" data-key="1">1</button>
+            <button type="button" data-key="2">2</button>
+            <button type="button" data-key="3">3</button>
+            <button type="button" class="op" data-key="+">+</button>
+            <button type="button" data-key="+/-">+/−</button>
+            <button type="button" data-key="0">0</button>
+            <button type="button" data-key=".">.</button>
+            <button type="button" class="eq" data-key="=">=</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Every everyday calculator, free online &amp; in your pocket</h2>
+          <p>Try each interactive tool right here in your browser — or get all 7 offline inside the Neon Calc Android app.</p>
+        </div>
+        <div class="grid-3">
+          <a class="card" href="gst-calculator.html">
+            <div class="card-icon">🧾</div>
+            <h3>GST &amp; Tax Calculator</h3>
+            <p>Add or remove GST with 3%, 5%, 12%, 18%, 28% &amp; custom slabs plus instant CGST/SGST split.</p>
+          </a>
+          <a class="card" href="emi-calculator.html">
+            <div class="card-icon">🏦</div>
+            <h3>EMI &amp; Loan Calculator</h3>
+            <p>Calculate monthly EMI, total interest &amp; total payment with a visual principal vs. interest chart.</p>
+          </a>
+          <a class="card" href="sip-calculator.html">
+            <div class="card-icon">📈</div>
+            <h3>SIP &amp; Compound Growth</h3>
+            <p>Project monthly SIP &amp; lump sum returns with interactive sliders and instant breakdown.</p>
+          </a>
+          <a class="card" href="unit-converter.html">
+            <div class="card-icon">📏</div>
+            <h3>Unit Converter</h3>
+            <p>Convert 10 categories offline — Length, Weight, Area (incl. Bigha, Gaj, Marla), Temp, Data &amp; more.</p>
+          </a>
+          <a class="card" href="currency-converter.html">
+            <div class="card-icon">💱</div>
+            <h3>Currency Converter</h3>
+            <p>Convert 100+ currencies with live exchange rates, offline fallback, and quick favorite pairs.</p>
+          </a>
+          <a class="card" href="discount-tip-calculator.html">
+            <div class="card-icon">🏷️</div>
+            <h3>Discount, Tip &amp; Bill Split</h3>
+            <p>Calculate sale savings, tax, restaurant tip, and split the total bill evenly with friends.</p>
+          </a>
+          <a class="card" href="age-bmi-calculator.html">
+            <div class="card-icon">🎂</div>
+            <h3>Percentage, Age &amp; BMI</h3>
+            <p>3 quick percentage modes, exact age &amp; next birthday countdown, plus Metric/Imperial BMI.</p>
+          </a>
+          <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Highlight-to-Calculate</h3>
+            <p>On Android, select any math text in WhatsApp, Chrome, or Notes and solve it directly in Neon Calc.</p>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔒</div>
+            <h3>Private &amp; Ad-Free</h3>
+            <p>Zero ads, zero trackers, zero account walls. All calculations and history stay on your device.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>Is Neon Calc completely free and ad-free?</summary>
+            <p>Yes. Both the Neon Calc Android app and this open-source web calculator are 100% free with zero banner ads, zero popups, and zero tracking SDKs.</p>
+          </details>
+          <details>
+            <summary>Does Neon Calc work offline?</summary>
+            <p>Yes. Core calculations, scientific mode, saved history, GST, EMI, SIP, discount/tip, unit conversion, age, and BMI all work completely offline. Internet is only used to refresh live currency exchange rates.</p>
+          </details>
+          <details>
+            <summary>How does percentage math work?</summary>
+            <p>Neon Calc uses real-world contextual percentages: <code>100 + 10% = 110</code>, <code>200 − 15% = 170</code>, and <code>200 × 10% = 20</code>.</p>
+          </details>
+          <details>
+            <summary>Where is the source code for this website?</summary>
+            <p>Right on GitHub at <a class="accent-text" href="https://github.com/ramascript/neon-calc" target="_blank" rel="noopener">github.com/ramascript/neon-calc</a> under the MIT License — contributions welcome!</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2>Take Neon Calc everywhere</h2>
+            <p>Instant launch, Quick Settings tile, app shortcuts, saved history &amp; offline tools on Android.</p>
+          </div>
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.ramascript.neoncalc" target="_blank" rel="noopener">Download on Google Play</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="./" style="margin-bottom:10px">
+            <img src="assets/icon-192.png" alt="Neon Calc Logo" width="28" height="28" />
+            <span>Neon Calc</span>
+          </a>
+          <p style="margin:6px 0 0;max-width:280px">Fast, minimal, ad-free calculator crafted by RamaScript. Open-source website under MIT License.</p>
+        </div>
+        <div>
+          <h4>Calculators</h4>
+          <ul>
+            <li><a href="./">Scientific Calculator</a></li>
+            <li><a href="gst-calculator.html">GST &amp; Tax</a></li>
+            <li><a href="emi-calculator.html">EMI &amp; Loan</a></li>
+            <li><a href="sip-calculator.html">SIP &amp; Growth</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Converters</h4>
+          <ul>
+            <li><a href="unit-converter.html">Unit Converter</a></li>
+            <li><a href="currency-converter.html">Currency Converter</a></li>
+            <li><a href="discount-tip-calculator.html">Discount &amp; Tip</a></li>
+            <li><a href="age-bmi-calculator.html">Percent, Age &amp; BMI</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Project</h4>
+          <ul>
+            <li><a href="https://play.google.com/store/apps/details?id=com.ramascript.neoncalc" target="_blank" rel="noopener">Google Play App</a></li>
+            <li><a href="https://github.com/ramascript/neon-calc" target="_blank" rel="noopener">GitHub (Open Source)</a></li>
+            <li><a href="privacy-policy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 RamaScript. MIT Licensed Website.</span>
+        <span>No ads • No trackers • No sign-up</span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

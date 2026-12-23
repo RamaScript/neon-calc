@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="mint" data-mode="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Discount, Tip &amp; Bill Split Calculator Online — Neon Calc</title>
+  <meta name="description" content="Calculate final sale price after discount, add tax and restaurant tip, and split the bill equally between friends. Fast and ad-free." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0C100E" />
+  <link rel="canonical" href="https://ramascript.github.io/neon-calc/discount-tip-calculator.html" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+  <meta property="og:title" content="Discount, Tip &amp; Bill Split Calculator — Neon Calc" />
+  <meta property="og:url" content="https://ramascript.github.io/neon-calc/discount-tip-calculator.html" />
+  <meta property="og:image" content="https://ramascript.github.io/neon-calc/assets/og-image.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./"><img src="assets/icon-192.png" alt="Neon Calc Logo" width="32" height="32" /><span>Neon Calc</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="./">Calc</a>
+        <a href="gst-calculator.html">GST</a>
+        <a href="emi-calculator.html">EMI</a>
+        <a href="sip-calculator.html">SIP</a>
+        <a href="unit-converter.html">Units</a>
+        <a href="currency-converter.html">FX</a>
+        <a href="discount-tip-calculator.html" aria-current="page">Discount</a>
+        <a href="age-bmi-calculator.html">Age &amp; BMI</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn" id="modeToggle" type="button" aria-label="Toggle light or dark mode">☀️</button>
+        <a class="btn btn-primary btn-sm hide-mobile" href="https://play.google.com/store/apps/details?id=com.ramascript.neoncalc" target="_blank" rel="noopener">Get App</a>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <div class="breadcrumb"><a href="./">Home</a> › <span>Discount, Tip &amp; Split</span></div>
+      <h1>Discount, Tip &amp; <span class="accent-text">Bill Split</span></h1>
+      <p style="color:var(--text-muted);max-width:640px">Find out how much you save on a sale, add tax or tip, and split the bill evenly.</p>
+    </section>
+
+    <section class="tool-layout">
+      <div class="card">
+        <div class="field">
+          <label for="dtPrice">Original Price / Bill Amount</label>
+          <input class="input" id="dtPrice" type="number" value="2400" min="0" step="any" />
+        </div>
+        <div class="field">
+          <label><span>Discount</span><strong id="dtDiscLbl">20%</strong></label>
+          <input type="range" id="dtDisc" min="0" max="90" value="20" />
+        </div>
+        <div class="field">
+          <label><span>Tax</span><strong id="dtTaxLbl">0%</strong></label>
+          <input type="range" id="dtTax" min="0" max="30" value="0" />
+        </div>
+        <div class="field">
+          <label><span>Tip</span><strong id="dtTipLbl">10%</strong></label>
+          <input type="range" id="dtTip" min="0" max="30" value="10" />
+        </div>
+        <div class="field">
+          <label for="dtSplit">Split Between (People)</label>
+          <input class="input" id="dtSplit" type="number" value="2" min="1" max="50" />
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="result-hero">
+          <div class="kicker" id="dtHeroLbl">Each Person Pays</div>
+          <div class="value" id="dtHeroOut">1,056.00</div>
+        </div>
+        <div class="stat-row"><span>You Save</span><strong id="dtSaveOut" style="color:var(--accent)">480.00</strong></div>
+        <div class="stat-row"><span>Tax Added</span><strong id="dtTaxOut">0.00</strong></div>
+        <div class="stat-row"><span>Tip Added</span><strong id="dtTipOut">192.00</strong></div>
+        <div class="stat-row"><span>Grand Total</span><strong id="dtTotalOut">2,112.00</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none;padding-top:0">
+      <span>© 2026 RamaScript • <a href="privacy-policy.html">Privacy Policy</a> • <a href="https://github.com/ramascript/neon-calc" target="_blank" rel="noopener">GitHub</a></span>
+      <span><a href="./">← Back to Neon Calc</a></span>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const ids = ["dtPrice","dtDisc","dtTax","dtTip","dtSplit"];
+      const els = Object.fromEntries(ids.map((id) => [id, document.getElementById(id)]));
+      function update() {
+        const price = Math.max(0, parseFloat(els.dtPrice.value) || 0);
+        const disc = parseFloat(els.dtDisc.value), tax = parseFloat(els.dtTax.value), tip = parseFloat(els.dtTip.value);
+        const split = Math.max(1, parseInt(els.dtSplit.value, 10) || 1);
+        const save = price * disc / 100;
+        const after = price - save;
+        const taxAmt = after * tax / 100;
+        const tipAmt = after * tip / 100;
+        const total = after + taxAmt + tipAmt;
+        const each = total / split;
+        const f = (n) => window.NeonCalc.fmt(n, 2);
+        document.getElementById("dtDiscLbl").textContent = `${disc}%`;
+        document.getElementById("dtTaxLbl").textContent = `${tax}%`;
+        document.getElementById("dtTipLbl").textContent = `${tip}%`;
+        document.getElementById("dtHeroLbl").textContent = split > 1 ? "Each Person Pays" : "Final Total";
+        document.getElementById("dtHeroOut").textContent = f(split > 1 ? each : total);
+        document.getElementById("dtSaveOut").textContent = f(save);
+        document.getElementById("dtTaxOut").textContent = f(taxAmt);
+        document.getElementById("dtTipOut").textContent = f(tipAmt);
+        document.getElementById("dtTotalOut").textContent = f(total);
+      }
+      ids.forEach((id) => els[id].addEventListener("input", update));
+      update();
+    });
+  </script>
+</body>
+</html>

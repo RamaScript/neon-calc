@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ramascript.github.io/neon-calc/sitemap.xml
