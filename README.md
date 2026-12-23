@@ -5,9 +5,9 @@
 
 The official, open-source website for **[Neon Calc](https://play.google.com/store/apps/details?id=com.ramascript.neoncalc)** — a fast, minimal, **ad-free** Android calculator featuring scientific mode, 7 offline everyday tools, and a live currency converter.
 
-- **Live Website:** https://ramascript.github.io/neon-calc/
+- **Live Website:** https://ramascript.com/Neon-Calc/
 - **Android App:** https://play.google.com/store/apps/details?id=com.ramascript.neoncalc
-- **Privacy Policy:** https://ramascript.github.io/neon-calc/privacy-policy.html
+- **Privacy Policy:** https://ramascript.com/Neon-Calc/privacy-policy.html
 
 ## Included Interactive Web Tools
 
