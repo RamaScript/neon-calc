@@ -1,39 +1,51 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="mint" data-mode="dark">
+<html lang="en" data-theme="mint" data-mode="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free GST Calculator Online (Add/Remove GST, CGST &amp; SGST) — Neon Calc</title>
-  <meta name="description" content="Free online GST calculator to add or remove GST for 3%, 5%, 12%, 18%, 28% and custom rates. Instant CGST &amp; SGST split breakdown with zero ads." />
+  <title>GST Calculator Online — Add or Remove GST, CGST &amp; SGST | Neon Calc</title>
+  <meta name="description" content="Free GST calculator to add (+GST) or remove (−GST) tax for 3%, 5%, 12%, 18%, 28% and custom rates with CGST/SGST breakdown, Indian numbering &amp; shareable summary." />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#0C100E" />
+  <meta name="theme-color" content="#F6F8F7" />
   <link rel="canonical" href="https://ramascript.com/neon-calc/gst-calculator.html" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <meta property="og:title" content="Free GST &amp; Tax Calculator — Neon Calc" />
-  <meta property="og:description" content="Calculate GST inclusive &amp; exclusive prices with instant CGST/SGST split." />
+  <meta property="og:title" content="GST &amp; Tax Calculator — Neon Calc" />
+  <meta property="og:description" content="Add or extract GST for standard and custom slabs with instant CGST/SGST split." />
   <meta property="og:url" content="https://ramascript.com/neon-calc/gst-calculator.html" />
   <meta property="og:image" content="https://ramascript.com/neon-calc/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="assets/styles.css" />
   <script defer src="assets/app.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Neon Calc GST Calculator",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "All",
-    "url": "https://ramascript.com/neon-calc/gst-calculator.html",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Neon Calc GST Calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "All",
+        "url": "https://ramascript.com/neon-calc/gst-calculator.html",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ramascript.com/neon-calc/" },
+          { "@type": "ListItem", "position": 2, "name": "GST Calculator", "item": "https://ramascript.com/neon-calc/gst-calculator.html" }
+        ]
+      }
+    ]
   }
   </script>
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="./"><img src="assets/icon-192.png" alt="Neon Calc Logo" width="32" height="32" /><span>Neon Calc</span></a>
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a class="brand" href="./"><img src="assets/icon-192.png" alt="Neon Calc icon" width="34" height="34" /><span>Neon Calc</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
         <a href="./">Calc</a>
         <a href="gst-calculator.html" aria-current="page">GST</a>
         <a href="emi-calculator.html">EMI</a>
@@ -44,18 +56,26 @@
         <a href="age-bmi-calculator.html">Age &amp; BMI</a>
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn" id="modeToggle" type="button" aria-label="Toggle light or dark mode">☀️</button>
+        <button class="icon-btn" id="modeToggle" type="button" aria-label="Switch to dark mode"></button>
         <a class="btn btn-primary btn-sm hide-mobile" href="https://play.google.com/store/apps/details?id=com.ramascript.neoncalc" target="_blank" rel="noopener">Get App</a>
-        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">☰</button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation"></button>
       </div>
     </div>
   </header>
 
   <main class="container">
     <section class="page-hero">
-      <div class="breadcrumb"><a href="./">Home</a> › <span>GST Calculator</span></div>
-      <h1>GST &amp; Tax <span class="accent-text">Calculator</span></h1>
-      <p style="color:var(--text-muted);max-width:640px">Add (+GST) or remove (−GST) Goods &amp; Services Tax instantly for standard slabs (3%, 5%, 12%, 18%, 28%) or any custom tax rate, complete with CGST &amp; SGST split.</p>
+      <div class="breadcrumb"><a href="./">Home</a><span>/</span><span>GST Calculator</span></div>
+      <div class="page-hero-row">
+        <div>
+          <h1>GST &amp; Tax <span class="accent-text">Calculator</span></h1>
+          <p style="color:var(--text-secondary);max-width:620px;margin:0">Add (+GST) or remove (−GST) Goods &amp; Services Tax instantly for standard slabs or any custom rate, with CGST and SGST breakdown.</p>
+        </div>
+        <div class="format-toggle" aria-label="Number format">
+          <button type="button" data-set-fmt="en-US">1,234,567</button>
+          <button type="button" data-set-fmt="en-IN">12,34,567 (IN)</button>
+        </div>
+      </div>
     </section>
 
     <section class="tool-layout">
@@ -67,6 +87,12 @@
         <div class="field">
           <label for="gstAmount"><span id="gstAmountLabel">Base Amount</span></label>
           <input class="input" id="gstAmount" type="number" inputmode="decimal" value="1000" min="0" step="any" />
+          <div class="chips" style="margin-top:8px;margin-bottom:0">
+            <button type="button" class="chip" data-amt="500">500</button>
+            <button type="button" class="chip" data-amt="1000">1,000</button>
+            <button type="button" class="chip" data-amt="5000">5,000</button>
+            <button type="button" class="chip" data-amt="10000">10,000</button>
+          </div>
         </div>
         <div class="field">
           <label><span>GST Slab Rate</span><strong id="gstRateLabel">18%</strong></label>
@@ -77,11 +103,11 @@
             <button type="button" class="chip active" data-rate="18">18%</button>
             <button type="button" class="chip" data-rate="28">28%</button>
           </div>
-          <input class="input" id="gstCustom" type="number" inputmode="decimal" placeholder="Or enter custom rate (%)" min="0" step="any" />
+          <input class="input" id="gstCustom" type="number" inputmode="decimal" placeholder="Custom rate (%)" min="0" step="any" />
         </div>
       </div>
 
-      <div class="card">
+      <div class="card result-card">
         <div class="result-hero">
           <div class="kicker" id="gstHeroKicker">Final Amount (Incl. GST)</div>
           <div class="value" id="gstHeroValue">1,180.00</div>
@@ -91,30 +117,39 @@
         <div class="stat-row"><span id="cgstLabel">CGST (9%)</span><strong id="cgstOut">90.00</strong></div>
         <div class="stat-row"><span id="sgstLabel">SGST (9%)</span><strong id="sgstOut">90.00</strong></div>
         <div class="stat-row"><span>Grand Total</span><strong id="gstTotalOut">1,180.00</strong></div>
+        <div class="action-bar">
+          <button class="btn btn-secondary" type="button" id="gstCopy">Copy Result</button>
+          <button class="btn btn-primary" type="button" id="gstShare">Share Summary</button>
+        </div>
       </div>
     </section>
 
     <section class="section prose">
-      <h2>How GST Is Calculated</h2>
+      <h2>GST Calculation Formulas</h2>
       <ul>
-        <li><strong>Add GST (Exclusive):</strong> GST Amount = Base × Rate ÷ 100. Total = Base + GST.</li>
-        <li><strong>Remove GST (Inclusive):</strong> Base Amount = Total ÷ (1 + Rate ÷ 100). GST = Total − Base.</li>
-        <li><strong>CGST &amp; SGST:</strong> For intra-state transactions, total GST splits evenly — 50% CGST and 50% SGST.</li>
+        <li><strong>Exclusive (+GST):</strong> GST = Base &times; Rate &divide; 100. Total = Base + GST.</li>
+        <li><strong>Inclusive (−GST):</strong> Base = Total &divide; (1 + Rate &divide; 100). GST = Total − Base.</li>
+        <li><strong>CGST &amp; SGST:</strong> Intra-state GST divides equally between Central (50%) and State (50%) tax.</li>
       </ul>
-      <p>Need this offline with instant history and WhatsApp sharing? <a href="https://play.google.com/store/apps/details?id=com.ramascript.neoncalc" target="_blank" rel="noopener">Download Neon Calc for Android</a>.</p>
+      <p>More tools: <a href="emi-calculator.html">EMI Calculator</a> &bull; <a href="sip-calculator.html">SIP Calculator</a> &bull; <a href="discount-tip-calculator.html">Discount &amp; Tip</a> &bull; <a href="unit-converter.html">Unit Converter</a>.</p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-bottom" style="border-top:none;padding-top:0">
-      <span>© 2026 RamaScript • <a href="privacy-policy.html">Privacy Policy</a> • <a href="https://github.com/ramascript/neon-calc" target="_blank" rel="noopener">GitHub</a></span>
-      <span><a href="./">← Back to Neon Calc</a></span>
+    <div class="container">
+      <div class="footer-grid">
+        <div><a class="brand" href="./" style="margin-bottom:10px"><img src="assets/icon-192.png" alt="Neon Calc icon" width="28" height="28" /><span>Neon Calc</span></a><p style="margin:6px 0 0">Minimal, ad-free calculator by RamaScript.</p></div>
+        <div><h4>Calculators</h4><ul><li><a href="./">Scientific Calculator</a></li><li><a href="gst-calculator.html">GST &amp; Tax</a></li><li><a href="emi-calculator.html">EMI &amp; Loan</a></li><li><a href="sip-calculator.html">SIP &amp; Growth</a></li></ul></div>
+        <div><h4>Converters</h4><ul><li><a href="unit-converter.html">Unit Converter</a></li><li><a href="currency-converter.html">Currency Converter</a></li><li><a href="discount-tip-calculator.html">Discount &amp; Tip</a></li><li><a href="age-bmi-calculator.html">Percent, Age &amp; BMI</a></li></ul></div>
+        <div><h4>Project</h4><ul><li><a href="https://play.google.com/store/apps/details?id=com.ramascript.neoncalc" target="_blank" rel="noopener">Google Play</a></li><li><a href="https://github.com/RamaScript/neon-calc" target="_blank" rel="noopener">GitHub Repo</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>&copy; 2026 RamaScript</span><span>Zero ads &bull; Privacy-first</span></div>
     </div>
   </footer>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      let incl = false, rate = 18;
+      let incl = false, rate = 18, lastSummary = "", lastHero = "";
       const amtEl = document.getElementById("gstAmount");
       const customEl = document.getElementById("gstCustom");
       const exclBtn = document.getElementById("gstExcl");
@@ -128,10 +163,12 @@
         const total = incl ? amt : base + gst;
         const half = r / 2;
         const f = (n) => window.NeonCalc.fmt(n, 2);
+        lastHero = f(incl ? base : total);
+        lastSummary = `GST Summary (${r}% ${incl ? "Inclusive" : "Exclusive"})\nBase: ${f(base)}\nGST: ${f(gst)} (CGST ${f(gst / 2)} | SGST ${f(gst / 2)})\nTotal: ${f(total)}`;
         document.getElementById("gstRateLabel").textContent = `${r}%`;
         document.getElementById("gstAmountLabel").textContent = incl ? "GST-Inclusive Amount" : "Base Amount";
         document.getElementById("gstHeroKicker").textContent = incl ? "Net Base Price" : "Final Amount (Incl. GST)";
-        document.getElementById("gstHeroValue").textContent = f(incl ? base : total);
+        document.getElementById("gstHeroValue").textContent = lastHero;
         document.getElementById("gstBaseOut").textContent = f(base);
         document.getElementById("gstTaxOut").textContent = f(gst);
         document.getElementById("cgstLabel").textContent = `CGST (${half % 1 === 0 ? half : half.toFixed(2)}%)`;
@@ -143,24 +180,21 @@
 
       exclBtn.onclick = () => { incl = false; exclBtn.classList.add("active"); inclBtn.classList.remove("active"); update(); };
       inclBtn.onclick = () => { incl = true; inclBtn.classList.add("active"); exclBtn.classList.remove("active"); update(); };
+      document.querySelectorAll("[data-amt]").forEach((b) => { b.onclick = () => { amtEl.value = b.dataset.amt; update(); }; });
       document.querySelectorAll("#gstSlabs .chip").forEach((c) => {
         c.onclick = () => {
           document.querySelectorAll("#gstSlabs .chip").forEach((x) => x.classList.remove("active"));
-          c.classList.add("active");
-          customEl.value = "";
-          rate = parseFloat(c.dataset.rate);
-          update();
+          c.classList.add("active"); customEl.value = ""; rate = parseFloat(c.dataset.rate); update();
         };
       });
       amtEl.addEventListener("input", update);
       customEl.addEventListener("input", () => {
         const v = parseFloat(customEl.value);
-        if (!Number.isNaN(v) && v >= 0) {
-          rate = v;
-          document.querySelectorAll("#gstSlabs .chip").forEach((x) => x.classList.remove("active"));
-          update();
-        }
+        if (!Number.isNaN(v) && v >= 0) { rate = v; document.querySelectorAll("#gstSlabs .chip").forEach((x) => x.classList.remove("active")); update(); }
       });
+      document.getElementById("gstCopy").onclick = () => window.NeonCalc.copy(lastHero, "Copied " + lastHero);
+      document.getElementById("gstShare").onclick = () => window.NeonCalc.share("GST Calculation", lastSummary);
+      window.NeonCalc.onFormatChange(update);
       update();
     });
   </script>

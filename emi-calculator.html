@@ -1,39 +1,38 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="mint" data-mode="dark">
+<html lang="en" data-theme="mint" data-mode="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Free Loan EMI Calculator Online with Interest Chart — Neon Calc</title>
-  <meta name="description" content="Calculate home, car &amp; personal loan EMI online. View monthly EMI, total interest, total payment, principal vs interest chart &amp; yearly amortization schedule." />
+  <title>Loan EMI Calculator Online with Chart &amp; Schedule | Neon Calc</title>
+  <meta name="description" content="Calculate home, car, and personal loan EMI with total interest, principal-to-interest donut chart, Indian number format, and yearly amortization table." />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#0C100E" />
+  <meta name="theme-color" content="#F6F8F7" />
   <link rel="canonical" href="https://ramascript.com/neon-calc/emi-calculator.html" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="manifest" href="site.webmanifest" />
-  <meta property="og:title" content="Free Loan EMI Calculator — Neon Calc" />
-  <meta property="og:description" content="Instant monthly EMI, interest chart &amp; yearly loan schedule — zero ads." />
+  <meta property="og:title" content="Loan EMI Calculator — Neon Calc" />
+  <meta property="og:description" content="Instant monthly EMI, interest breakdown chart &amp; yearly schedule." />
   <meta property="og:url" content="https://ramascript.com/neon-calc/emi-calculator.html" />
   <meta property="og:image" content="https://ramascript.com/neon-calc/assets/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="assets/styles.css" />
   <script defer src="assets/app.js"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "Neon Calc EMI Calculator",
-    "applicationCategory": "FinanceApplication",
-    "operatingSystem": "All",
-    "url": "https://ramascript.com/neon-calc/emi-calculator.html",
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    "@graph": [
+      { "@type": "WebApplication", "name": "Neon Calc EMI Calculator", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "url": "https://ramascript.com/neon-calc/emi-calculator.html", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" } },
+      { "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Home", "item": "https://ramascript.com/neon-calc/" }, { "@type": "ListItem", "position": 2, "name": "EMI Calculator", "item": "https://ramascript.com/neon-calc/emi-calculator.html" }] }
+    ]
   }
   </script>
 </head>
 <body>
   <header class="site-header">
     <div class="container nav-inner">
-      <a class="brand" href="./"><img src="assets/icon-192.png" alt="Neon Calc Logo" width="32" height="32" /><span>Neon Calc</span></a>
-      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a class="brand" href="./"><img src="assets/icon-192.png" alt="Neon Calc icon" width="34" height="34" /><span>Neon Calc</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
         <a href="./">Calc</a>
         <a href="gst-calculator.html">GST</a>
         <a href="emi-calculator.html" aria-current="page">EMI</a>
@@ -44,18 +43,26 @@
         <a href="age-bmi-calculator.html">Age &amp; BMI</a>
       </nav>
       <div class="nav-actions">
-        <button class="icon-btn" id="modeToggle" type="button" aria-label="Toggle light or dark mode">☀️</button>
+        <button class="icon-btn" id="modeToggle" type="button" aria-label="Switch to dark mode"></button>
         <a class="btn btn-primary btn-sm hide-mobile" href="https://play.google.com/store/apps/details?id=com.ramascript.neoncalc" target="_blank" rel="noopener">Get App</a>
-        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu">☰</button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation"></button>
       </div>
     </div>
   </header>
 
   <main class="container">
     <section class="page-hero">
-      <div class="breadcrumb"><a href="./">Home</a> › <span>EMI Calculator</span></div>
-      <h1>Loan EMI <span class="accent-text">Calculator</span></h1>
-      <p style="color:var(--text-muted);max-width:640px">Plan home loans, car loans, or personal loans with exact monthly EMI, total interest breakdown, and a year-by-year amortization schedule.</p>
+      <div class="breadcrumb"><a href="./">Home</a><span>/</span><span>EMI Calculator</span></div>
+      <div class="page-hero-row">
+        <div>
+          <h1>Loan EMI <span class="accent-text">Calculator</span></h1>
+          <p style="color:var(--text-secondary);max-width:620px;margin:0">Plan home, vehicle, or personal loans with exact monthly payments, interest ratio chart, and yearly balance schedule.</p>
+        </div>
+        <div class="format-toggle">
+          <button type="button" data-set-fmt="en-US">1,234,567</button>
+          <button type="button" data-set-fmt="en-IN">12,34,567 (IN)</button>
+        </div>
+      </div>
     </section>
 
     <section class="tool-layout">
@@ -63,6 +70,12 @@
         <div class="field">
           <label for="emiPrincipal"><span>Loan Amount</span><strong id="emiPrincipalLbl">500,000</strong></label>
           <input class="input" id="emiPrincipal" type="number" value="500000" min="0" step="1000" />
+          <div class="chips" style="margin-top:8px;margin-bottom:0">
+            <button type="button" class="chip" data-loan="100000">1L</button>
+            <button type="button" class="chip" data-loan="500000">5L</button>
+            <button type="button" class="chip" data-loan="1000000">10L</button>
+            <button type="button" class="chip" data-loan="5000000">50L</button>
+          </div>
         </div>
         <div class="field">
           <label for="emiRate"><span>Annual Interest Rate (%)</span><strong id="emiRateLbl">9.5%</strong></label>
@@ -79,18 +92,22 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card result-card">
         <div class="result-hero">
           <div class="kicker">Monthly EMI</div>
           <div class="value" id="emiOut">10,501</div>
         </div>
         <div class="donut-wrap">
-          <svg id="emiDonut" width="144" height="144" viewBox="0 0 144 144" aria-label="Principal vs Interest chart"></svg>
-          <div style="flex:1;min-width:160px">
-            <div class="stat-row"><span>Principal</span><strong id="emiPOut">500,000</strong></div>
-            <div class="stat-row"><span>Total Interest</span><strong id="emiIOut" style="color:#60a5fa">130,054</strong></div>
+          <svg id="emiDonut" width="144" height="144" viewBox="0 0 144 144" aria-label="Principal vs interest chart"></svg>
+          <div style="flex:1;min-width:170px">
+            <div class="stat-row"><span><i class="legend-dot" style="background:var(--accent)"></i>Principal</span><strong id="emiPOut">500,000</strong></div>
+            <div class="stat-row"><span><i class="legend-dot" style="background:#3b82f6"></i>Total Interest</span><strong id="emiIOut" style="color:#2563eb">130,054</strong></div>
             <div class="stat-row"><span>Total Payment</span><strong id="emiTOut">630,054</strong></div>
           </div>
+        </div>
+        <div class="action-bar">
+          <button class="btn btn-secondary" type="button" id="emiCopy">Copy EMI</button>
+          <button class="btn btn-primary" type="button" id="emiShare">Share Summary</button>
         </div>
       </div>
     </section>
@@ -109,15 +126,20 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-bottom" style="border-top:none;padding-top:0">
-      <span>© 2026 RamaScript • <a href="privacy-policy.html">Privacy Policy</a> • <a href="https://github.com/ramascript/neon-calc" target="_blank" rel="noopener">GitHub</a></span>
-      <span><a href="./">← Back to Neon Calc</a></span>
+    <div class="container">
+      <div class="footer-grid">
+        <div><a class="brand" href="./" style="margin-bottom:10px"><img src="assets/icon-192.png" alt="Neon Calc icon" width="28" height="28" /><span>Neon Calc</span></a><p style="margin:6px 0 0">Minimal, ad-free calculator by RamaScript.</p></div>
+        <div><h4>Calculators</h4><ul><li><a href="./">Scientific Calculator</a></li><li><a href="gst-calculator.html">GST &amp; Tax</a></li><li><a href="emi-calculator.html">EMI &amp; Loan</a></li><li><a href="sip-calculator.html">SIP &amp; Growth</a></li></ul></div>
+        <div><h4>Converters</h4><ul><li><a href="unit-converter.html">Unit Converter</a></li><li><a href="currency-converter.html">Currency Converter</a></li><li><a href="discount-tip-calculator.html">Discount &amp; Tip</a></li><li><a href="age-bmi-calculator.html">Percent, Age &amp; BMI</a></li></ul></div>
+        <div><h4>Project</h4><ul><li><a href="https://play.google.com/store/apps/details?id=com.ramascript.neoncalc" target="_blank" rel="noopener">Google Play</a></li><li><a href="https://github.com/RamaScript/neon-calc" target="_blank" rel="noopener">GitHub Repo</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Use</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>&copy; 2026 RamaScript</span><span>Zero ads &bull; Privacy-first</span></div>
     </div>
   </footer>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      let inYears = true;
+      let inYears = true, lastEmi = "", lastSummary = "";
       const pEl = document.getElementById("emiPrincipal");
       const rEl = document.getElementById("emiRate");
       const rRange = document.getElementById("emiRateRange");
@@ -135,15 +157,17 @@
         const total = emi * months;
         const interest = Math.max(0, total - P);
         const f0 = (n) => window.NeonCalc.fmt(n, 0);
+        lastEmi = f0(emi);
+        lastSummary = `Loan EMI Summary\nLoan: ${f0(P)} @ ${annual}% for ${months} months\nMonthly EMI: ${f0(emi)}\nTotal Interest: ${f0(interest)}\nTotal Payment: ${f0(total)}`;
 
         document.getElementById("emiPrincipalLbl").textContent = f0(P);
         document.getElementById("emiRateLbl").textContent = `${annual}%`;
         document.getElementById("emiTenureVal").textContent = inYears ? `${rawT} yrs` : `${rawT} mo`;
-        document.getElementById("emiOut").textContent = f0(emi);
+        document.getElementById("emiOut").textContent = lastEmi;
         document.getElementById("emiPOut").textContent = f0(P);
         document.getElementById("emiIOut").textContent = f0(interest);
         document.getElementById("emiTOut").textContent = f0(total);
-        window.NeonCalc.renderDonut("emiDonut", P, interest, "var(--accent)", "#60a5fa");
+        window.NeonCalc.renderDonut("emiDonut", P, interest, "var(--accent)", "#3b82f6", "Interest");
 
         let bal = P, yr = 1, yP = 0, yI = 0, html = "";
         for (let m = 1; m <= months; m++) {
@@ -158,12 +182,16 @@
         document.getElementById("emiSchedule").innerHTML = html;
       }
 
+      document.querySelectorAll("[data-loan]").forEach((b) => { b.onclick = () => { pEl.value = b.dataset.loan; update(); }; });
       yrBtn.onclick = () => { if (!inYears) { inYears = true; tEl.value = Math.max(1, Math.ceil((parseInt(tEl.value, 10) || 12) / 12)); yrBtn.classList.add("active"); moBtn.classList.remove("active"); document.getElementById("emiTenureLbl").textContent = "Loan Tenure (Years)"; update(); } };
       moBtn.onclick = () => { if (inYears) { inYears = false; tEl.value = (parseInt(tEl.value, 10) || 1) * 12; moBtn.classList.add("active"); yrBtn.classList.remove("active"); document.getElementById("emiTenureLbl").textContent = "Loan Tenure (Months)"; update(); } };
       pEl.addEventListener("input", update);
       rEl.addEventListener("input", () => { rRange.value = rEl.value; update(); });
       rRange.addEventListener("input", () => { rEl.value = rRange.value; update(); });
       tEl.addEventListener("input", update);
+      document.getElementById("emiCopy").onclick = () => window.NeonCalc.copy(lastEmi, "Copied " + lastEmi);
+      document.getElementById("emiShare").onclick = () => window.NeonCalc.share("Loan EMI", lastSummary);
+      window.NeonCalc.onFormatChange(update);
       update();
     });
   </script>
