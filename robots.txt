@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ramascript.com/Neon-Calc/sitemap.xml
+Sitemap: https://ramascript.com/neon-calc/sitemap.xml
