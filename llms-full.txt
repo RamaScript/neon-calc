@@ -1,0 +1,69 @@
+# Neon Calc — Full Reference for LLMs
+
+> Neon Calc is a free, minimal, ad-free calculator suite for Android (`com.ramascript.neoncalc`, v2.0.0) and the web (`https://ramascript.com/neon-calc/`), developed by RamaScript.
+
+## Key Facts
+
+- **Name:** Neon Calc (Play Store title: Neon Calc: Smart Calculator)
+- **Developer:** RamaScript
+- **Android Package ID:** `com.ramascript.neoncalc`
+- **Google Play URL:** https://play.google.com/store/apps/details?id=com.ramascript.neoncalc
+- **Official Website:** https://ramascript.com/neon-calc/
+- **Website Repository:** https://github.com/RamaScript/neon-calc (MIT License, public, open source)
+- **Price / Ads / Tracking:** Free, zero banner or interstitial ads, zero analytics or tracking SDKs, no account required.
+- **Languages (Android):** English (`en`), Hindi (`hi`), Spanish (`es`), Portuguese (`pt`), Indonesian (`id`), Arabic (`ar`), French (`fr`), German (`de`), Russian (`ru`).
+- **Number Formatting:** Supports both International (`1,234,567`) and Indian (`12,34,567`) grouping.
+- **Themes:** 4 minimal palettes — `Mint` (default), `Ice`, `Mono`, and `Warm` — with Light, Dark, and System/Auto modes. (Web opens in Light mode with Mint accent by default.)
+
+## Math Engine & Core Calculator
+
+- Pure client-side recursive-descent expression parser (no `eval()` on web).
+- Contextual percentage evaluation:
+  - `100 + 10% = 110`
+  - `200 - 15% = 170`
+  - `200 × 10% = 20`
+  - `50% = 0.5`
+- Scientific functions: `sin`, `cos`, `tan`, inverse trig (`asin`, `acos`, `atan`), `DEG`/`RAD` toggle, `log` (base 10), `ln`, `sqrt` (`√`), `x²`, `xʸ` (right-associative), `n!` (factorial), `π`, `e`, parentheses with auto-closing, implicit multiplication (`2π`, `2(3+4)`), and `1/x`.
+- Memory keys: `MC`, `MR`, `M+`, `M−`.
+- History: Stored locally on-device (`SharedPreferences` on Android, `localStorage` on web). Android supports search, date grouping, pinning, notes, swipe-to-delete, tap-to-reuse, and export.
+- Android system integration: Home-screen shortcuts (Scientific, GST, Currency, Units), Quick Settings tile, `ACTION_PROCESS_TEXT` (highlight text in any app to calculate), and `ACTION_SEND` (share text equations directly into Neon Calc).
+
+## Tool Formulas & Coverage
+
+1. **GST & Tax Calculator** (`gst-calculator.html`)
+   - Standard slabs: `3%`, `5%`, `12%`, `18%`, `28%`, plus custom rate.
+   - Exclusive (`+GST`): `GST = Base × Rate / 100`, `Total = Base + GST`.
+   - Inclusive (`−GST`): `Base = Total / (1 + Rate / 100)`, `GST = Total − Base`.
+   - Intra-state split: `CGST = GST / 2`, `SGST = GST / 2`.
+2. **EMI & Loan Calculator** (`emi-calculator.html`)
+   - Standard reducing-balance formula: `EMI = P × r × (1 + r)^n / ((1 + r)^n − 1)`, where `r = annualRate / 1200` and `n = tenureMonths`.
+   - Includes Principal vs. Interest donut chart and yearly amortization schedule.
+3. **SIP & Compound Growth Calculator** (`sip-calculator.html`)
+   - Monthly SIP (beginning-of-month): `FV = P × [((1 + r)^n − 1) / r] × (1 + r)`.
+   - Lump Sum: `FV = P × (1 + R)^t`.
+4. **Unit Converter** (`unit-converter.html`)
+   - 10 categories: Length, Weight (incl. Tola), Area (incl. Bigha, Gaj, Marla, Acre, Sq Ft, Hectare), Temperature (°C, °F, K), Volume, Speed, Time, Data, Energy, and Pressure.
+5. **Live Currency Converter** (`currency-converter.html`)
+   - Fetches public rates from `https://api.exchangerate-api.com/v4/latest/USD`.
+   - Uses cached rates and bundled reference fallback estimates when offline.
+6. **Discount, Tip & Bill Split Calculator** (`discount-tip-calculator.html`)
+   - Computes discount savings, post-discount tax and tip, grand total, and equal per-person split (1–50 people).
+7. **Percentage, Age & BMI Calculator** (`age-bmi-calculator.html`)
+   - Three percentage modes: `A% of B`, `A is what % of B`, and `% change from A to B`.
+   - Exact age in years/months/days, total days lived, and countdown to next birthday.
+   - BMI (`weightKg / (heightM)^2`) with WHO category thresholds (`<18.5` Underweight, `18.5–24.9` Normal, `25–29.9` Overweight, `≥30` Obese).
+
+## Privacy & Security
+
+- Zero personal data collected, sold, or shared.
+- No login, no analytics SDKs, no ad SDKs.
+- Only network call is fetching public exchange rates from ExchangeRate-API when using the Currency Converter; no user identifiers or calculation history are transmitted.
+- Privacy Policy: https://ramascript.com/neon-calc/privacy-policy.html
+- Terms of Use: https://ramascript.com/neon-calc/terms.html
+- Contact: https://github.com/RamaScript/neon-calc/issues or via the developer contact on Google Play.
+
+## FAQ
+
+- **Is Neon Calc free?** Yes, both the Android app and website are free with no ads.
+- **Does it work offline?** Yes, everything except live currency rate refreshes works offline.
+- **Where is the website source code?** https://github.com/RamaScript/neon-calc (MIT License).

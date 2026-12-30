@@ -30,7 +30,7 @@ Zero tracking, zero ads, zero build step — pure HTML, CSS, and safe vanilla JS
 
 - Unique `<title>`, meta description, canonical URL, OpenGraph & Twitter cards on every page
 - JSON-LD structured data (`SoftwareApplication`, `WebApplication`, `FAQPage`, `BreadcrumbList`)
-- `robots.txt`, `sitemap.xml`, `site.webmanifest`, `.nojekyll`, and `404.html`
+- `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-full.txt`, `site.webmanifest`, `.nojekyll`, and `404.html`
 - Accessible semantic HTML, skip-to-content link, keyboard shortcuts on calculator
 - 4 switchable minimal accent themes (`Mint`, `Ice`, `Mono`, `Warm`) + Dark / Light mode
 

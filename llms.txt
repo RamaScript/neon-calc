@@ -1,0 +1,34 @@
+# Neon Calc
+
+> Free, minimal, ad-free all-in-one calculator for Android and the web, built by RamaScript. Includes a scientific calculator, 7 offline utility calculators, a live currency converter with offline fallback rates, and persistent local history with zero tracking.
+
+Neon Calc (`com.ramascript.neoncalc`, currently v2.0.0) runs its core math, scientific functions, unit conversions, financial calculators, and history completely offline on-device. Internet access is used only to refresh live currency exchange rates from ExchangeRate-API (`https://api.exchangerate-api.com/v4/latest/USD`). The companion website at https://ramascript.com/neon-calc/ is open source under the MIT License and hosts free, ad-free browser versions of every calculator tool.
+
+## Web Calculators
+
+- [Scientific Calculator & Home](https://ramascript.com/neon-calc/): Main landing page with an interactive basic and scientific calculator supporting contextual percentages (`100 + 10% = 110`), trig/inverse trig (`DEG`/`RAD`), `log`, `ln`, roots, powers, factorial, memory (`MC`, `MR`, `M+`, `M−`), saved local history, keyboard shortcuts, and 4 minimal accent themes (`Mint`, `Ice`, `Mono`, `Warm`) in light/dark mode.
+- [GST & Tax Calculator](https://ramascript.com/neon-calc/gst-calculator.html): Add (`+GST`) or extract (`−GST`) tax for 3%, 5%, 12%, 18%, 28%, and custom rates with CGST/SGST split, Indian/international number formatting, and copy/share summaries.
+- [EMI & Loan Calculator](https://ramascript.com/neon-calc/emi-calculator.html): Monthly EMI calculator for home, car, and personal loans with total interest, principal-vs-interest donut chart, and year-by-year amortization schedule.
+- [SIP & Compound Growth Calculator](https://ramascript.com/neon-calc/sip-calculator.html): Projected future value calculator for monthly SIP and lump sum investments with adjustable return rates and tenure sliders.
+- [Unit Converter](https://ramascript.com/neon-calc/unit-converter.html): 10 offline unit categories — Length, Weight (incl. Tola), Area (incl. Bigha, Gaj, Marla, Acre, Sq Ft), Temperature, Volume, Speed, Time, Data, Energy, and Pressure — with quick comparison table.
+- [Live Currency Converter](https://ramascript.com/neon-calc/currency-converter.html): Convert 100+ world currencies with live exchange rates, offline reference fallback estimates, quick favorite pairs, and swap/copy/share actions.
+- [Discount, Tip & Bill Split Calculator](https://ramascript.com/neon-calc/discount-tip-calculator.html): Compute sale savings, add tax and tip, and divide a group bill evenly per person.
+- [Percentage, Age & BMI Calculator](https://ramascript.com/neon-calc/age-bmi-calculator.html): Three percentage modes, exact age in years/months/days with next birthday countdown, and Metric BMI with healthy-range indicator.
+
+## App & Source
+
+- [Neon Calc on Google Play](https://play.google.com/store/apps/details?id=com.ramascript.neoncalc): Free, ad-free Android app (`com.ramascript.neoncalc`) with instant launch, scientific mode, landscape layout, 7 offline tools, live currency converter, searchable pinned history with notes, Android Quick Settings tile, launcher shortcuts, and highlight/share-to-calculate (`ACTION_PROCESS_TEXT` / `ACTION_SEND`).
+- [Website GitHub Repository](https://github.com/RamaScript/neon-calc): Public, MIT-licensed source code for this static HTML/CSS/JS website (zero build step, zero tracking).
+
+## Legal & Policies
+
+- [Privacy Policy](https://ramascript.com/neon-calc/privacy-policy.html): Confirms zero personal data collection, no ads or analytics SDKs, local on-device storage, and network usage limited to public exchange rates.
+- [Terms of Use](https://ramascript.com/neon-calc/terms.html): Usage terms and MIT license reference.
+
+## Optional
+
+- [Full Reference (llms-full.txt)](https://ramascript.com/neon-calc/llms-full.txt): Detailed feature list, exact formulas, unit categories, privacy facts, and FAQs for Neon Calc.
+- [XML Sitemap](https://ramascript.com/neon-calc/sitemap.xml): Complete list of canonical URLs on `https://ramascript.com/neon-calc/`.
+- [Robots Policy](https://ramascript.com/neon-calc/robots.txt): Crawler rules and sitemap reference.
+- [README](https://github.com/RamaScript/neon-calc/blob/main/README.md): Repository overview and local run instructions.
+- [Contributing Guide](https://github.com/RamaScript/neon-calc/blob/main/CONTRIBUTING.md): How to contribute fixes or tools to the website.
